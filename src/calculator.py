@@ -3,23 +3,48 @@
 import math
 
 
+def _validate_numeric(value, name="value"):
+    """Raise TypeError if value is not a number."""
+    if not isinstance(value, (int, float)):
+        raise TypeError(f"{name} must be a number, got {type(value).__name__}")
+
+
+def _validate_numeric_list(values):
+    """Raise TypeError if values is not a list of numbers."""
+    if not isinstance(values, list):
+        raise TypeError(f"Expected a list, got {type(values).__name__}")
+    for i, v in enumerate(values):
+        if not isinstance(v, (int, float)):
+            raise TypeError(
+                f"All elements must be numbers, got {type(v).__name__} at index {i}"
+            )
+
+
 def add(a, b):
     """Return the sum of two numbers."""
+    _validate_numeric(a, "a")
+    _validate_numeric(b, "b")
     return a + b
 
 
 def subtract(a, b):
     """Return the difference of two numbers."""
+    _validate_numeric(a, "a")
+    _validate_numeric(b, "b")
     return a - b
 
 
 def multiply(a, b):
     """Return the product of two numbers."""
+    _validate_numeric(a, "a")
+    _validate_numeric(b, "b")
     return a * b
 
 
 def divide(a, b):
     """Return the quotient of two numbers. Raises ValueError on division by zero."""
+    _validate_numeric(a, "a")
+    _validate_numeric(b, "b")
     if b == 0:
         raise ValueError("Cannot divide by zero")
     return a / b
@@ -27,6 +52,8 @@ def divide(a, b):
 
 def power(base, exponent):
     """Return base raised to the exponent."""
+    _validate_numeric(base, "base")
+    _validate_numeric(exponent, "exponent")
     return base ** exponent
 
 
@@ -67,6 +94,8 @@ def gcd(a, b):
 
 def lcm(a, b):
     """Return the least common multiple of two integers."""
+    if not isinstance(a, int) or not isinstance(b, int):
+        raise TypeError("LCM requires integers")
     if a == 0 or b == 0:
         return 0
     return abs(a * b) // gcd(a, b)
@@ -92,6 +121,7 @@ def is_prime(n):
 
 def mean(numbers):
     """Return the arithmetic mean of a list of numbers."""
+    _validate_numeric_list(numbers)
     if not numbers:
         raise ValueError("Cannot compute mean of empty list")
     return sum(numbers) / len(numbers)
@@ -99,6 +129,7 @@ def mean(numbers):
 
 def median(numbers):
     """Return the median of a list of numbers."""
+    _validate_numeric_list(numbers)
     if not numbers:
         raise ValueError("Cannot compute median of empty list")
     sorted_nums = sorted(numbers)
@@ -111,6 +142,7 @@ def median(numbers):
 
 def standard_deviation(numbers):
     """Return the population standard deviation of a list of numbers."""
+    _validate_numeric_list(numbers)
     if not numbers:
         raise ValueError("Cannot compute standard deviation of empty list")
     avg = mean(numbers)
